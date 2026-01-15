@@ -7,6 +7,7 @@ const groupSchema = new mongoose.Schema({
     members: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
     admins: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
     createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
+<<<<<<< HEAD
 
     // Instagram-like settings
     settings: {
@@ -30,4 +31,8 @@ const groupSchema = new mongoose.Schema({
 groupSchema.index({ members: 1 });
 groupSchema.index({ "lastMessage.timestamp": -1 });
 
+=======
+}, { timestamps: true });
+
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
 export default mongoose.model("Group", groupSchema);

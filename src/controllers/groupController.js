@@ -1,6 +1,9 @@
 import Group from "../models/Group.js";
 import User from "../models/User.js";
+<<<<<<< HEAD
 import Message from "../models/Message.js";
+=======
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
 
 // Create a group
 export const createGroup = async (req, res) => {
@@ -12,6 +15,10 @@ export const createGroup = async (req, res) => {
             return res.status(400).json({ message: "Name and members are required" });
         }
 
+<<<<<<< HEAD
+=======
+        // Add creator to members and admins
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
         const allMembers = [...new Set([createdBy, ...members])];
 
         const group = new Group({
@@ -38,10 +45,14 @@ export const getUserGroups = async (req, res) => {
 
         const groups = await Group.find({ members: userId })
             .populate("members", "name email avatar")
+<<<<<<< HEAD
             .populate("admins", "name email avatar")
             .populate("createdBy", "name email")
             .populate("lastMessage.sender", "name")
             .sort({ "lastMessage.timestamp": -1, updatedAt: -1 });
+=======
+            .populate("createdBy", "name email");
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
 
         res.json(groups);
     } catch (error) {
@@ -56,9 +67,14 @@ export const getGroupById = async (req, res) => {
 
         const group = await Group.findById(id)
             .populate("members", "name email avatar")
+<<<<<<< HEAD
             .populate("admins", "name email avatar")
             .populate("createdBy", "name email")
             .populate("lastMessage.sender", "name");
+=======
+            .populate("admins", "name email")
+            .populate("createdBy", "name email");
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
 
         if (!group) {
             return res.status(404).json({ message: "Group not found" });
@@ -70,6 +86,7 @@ export const getGroupById = async (req, res) => {
     }
 };
 
+<<<<<<< HEAD
 // Update group info (name, description)
 export const updateGroupInfo = async (req, res) => {
     try {
@@ -259,6 +276,8 @@ export const unmuteGroup = async (req, res) => {
     }
 };
 
+=======
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
 // Add member to group
 export const addMember = async (req, res) => {
     try {
@@ -271,11 +290,20 @@ export const addMember = async (req, res) => {
             return res.status(404).json({ message: "Group not found" });
         }
 
+<<<<<<< HEAD
         if (!group.admins.map(a => a.toString()).includes(currentUserId)) {
             return res.status(403).json({ message: "Only admins can add members" });
         }
 
         if (group.members.map(m => m.toString()).includes(userId)) {
+=======
+        // Check if current user is admin
+        if (!group.admins.includes(currentUserId)) {
+            return res.status(403).json({ message: "Only admins can add members" });
+        }
+
+        if (group.members.includes(userId)) {
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
             return res.status(400).json({ message: "User already in group" });
         }
 
@@ -301,6 +329,7 @@ export const removeMember = async (req, res) => {
             return res.status(404).json({ message: "Group not found" });
         }
 
+<<<<<<< HEAD
         if (!group.admins.map(a => a.toString()).includes(currentUserId)) {
             return res.status(403).json({ message: "Only admins can remove members" });
         }
@@ -309,6 +338,13 @@ export const removeMember = async (req, res) => {
             return res.status(400).json({ message: "Cannot remove group creator" });
         }
 
+=======
+        // Check if current user is admin
+        if (!group.admins.includes(currentUserId)) {
+            return res.status(403).json({ message: "Only admins can remove members" });
+        }
+
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
         group.members = group.members.filter(m => m.toString() !== userId);
         group.admins = group.admins.filter(a => a.toString() !== userId);
         await group.save();
@@ -333,6 +369,7 @@ export const leaveGroup = async (req, res) => {
         group.members = group.members.filter(m => m.toString() !== userId);
         group.admins = group.admins.filter(a => a.toString() !== userId);
 
+<<<<<<< HEAD
         if (group.createdBy.toString() === userId && group.members.length > 0) {
             group.admins.push(group.members[0]);
             group.createdBy = group.members[0];
@@ -341,6 +378,11 @@ export const leaveGroup = async (req, res) => {
         if (group.members.length === 0) {
             await Group.findByIdAndDelete(id);
             return res.json({ message: "Group deleted (no members left)" });
+=======
+        // If creator leaves, assign new admin
+        if (group.createdBy.toString() === userId && group.members.length > 0) {
+            group.admins.push(group.members[0]);
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
         }
 
         await group.save();
@@ -365,10 +407,14 @@ export const deleteGroup = async (req, res) => {
             return res.status(403).json({ message: "Only creator can delete group" });
         }
 
+<<<<<<< HEAD
         // Delete all group messages
         await Message.deleteMany({ groupId: id });
         await Group.findByIdAndDelete(id);
 
+=======
+        await Group.findByIdAndDelete(id);
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
         res.json({ message: "Group deleted successfully" });
     } catch (error) {
         res.status(500).json({ message: error.message });

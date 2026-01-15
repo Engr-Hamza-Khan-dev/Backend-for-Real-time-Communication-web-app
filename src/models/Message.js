@@ -7,12 +7,18 @@ const messageSchema = new mongoose.Schema({
   content: { type: String },
   status: { type: String, enum: ["sent", "delivered", "seen"], default: "sent" },
   isEdited: { type: Boolean, default: false },
+<<<<<<< HEAD
   isDeleted: { type: Boolean, default: false },
   deletedFor: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }],
+=======
+  isDeleted: { type: Boolean, default: false }, // For "delete for everyone"
+  deletedFor: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }], // For "delete for me"
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
   fileUrl: { type: String },
   fileType: { type: String },
   fileName: { type: String },
   timestamp: { type: Date, default: Date.now },
+<<<<<<< HEAD
 
   // Instagram-like features
   reactions: [{
@@ -39,4 +45,8 @@ messageSchema.index({ sender: 1, receiver: 1, timestamp: -1 });
 messageSchema.index({ groupId: 1, timestamp: -1 });
 messageSchema.index({ replyTo: 1 });
 
+=======
+}, { timestamps: true });
+
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
 export default mongoose.model("Message", messageSchema);

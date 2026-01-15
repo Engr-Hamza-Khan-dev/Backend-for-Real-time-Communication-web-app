@@ -1,5 +1,6 @@
 import Message from "../models/Message.js";
 import User from "../models/User.js";
+<<<<<<< HEAD
 import Group from "../models/Group.js";
 
 // Send a message (direct)
@@ -7,11 +8,23 @@ export const sendMessage = async (req, res) => {
   try {
     const sender = req.user.id;
     const { receiver, content, replyTo, mentions } = req.body;
+=======
+
+// Send a message
+export const sendMessage = async (req, res) => {
+  try {
+    const sender = req.user.id;
+    const { receiver, content } = req.body;
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
 
     if (!receiver || !content) {
       return res.status(400).json({ message: "Receiver and content required" });
     }
 
+<<<<<<< HEAD
+=======
+    // Check if users are friends
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
     const senderUser = await User.findById(sender);
     if (!senderUser) {
       return res.status(404).json({ message: "Sender not found" });
@@ -25,18 +38,25 @@ export const sendMessage = async (req, res) => {
       sender,
       receiver,
       content,
+<<<<<<< HEAD
       replyTo: replyTo || null,
       mentions: mentions || [],
+=======
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
       timestamp: new Date(),
     });
 
     await message.save();
 
+<<<<<<< HEAD
     // Populate replyTo if exists
     if (replyTo) {
       await message.populate("replyTo", "content sender");
     }
 
+=======
+    // Normalize response
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
     const msgObj = message.toObject();
     msgObj.sender = msgObj.sender.toString();
     msgObj.receiver = msgObj.receiver.toString();
@@ -48,6 +68,7 @@ export const sendMessage = async (req, res) => {
   }
 };
 
+<<<<<<< HEAD
 // Send group message
 export const sendGroupMessage = async (req, res) => {
   try {
@@ -165,12 +186,18 @@ export const getGroupMessages = async (req, res) => {
   }
 };
 
+=======
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
 // Get all messages with a specific user
 export const getMessages = async (req, res) => {
   try {
     const userId = req.params.userId;
     const myId = req.user.id;
 
+<<<<<<< HEAD
+=======
+    // Check if users are friends
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
     const currentUser = await User.findById(myId);
     if (!currentUser) {
       return res.status(404).json({ message: "User not found" });
@@ -185,6 +212,7 @@ export const getMessages = async (req, res) => {
         { sender: myId, receiver: userId },
         { sender: userId, receiver: myId }
       ]
+<<<<<<< HEAD
     })
       .populate("reactions.user", "name")
       .populate({
@@ -200,6 +228,20 @@ export const getMessages = async (req, res) => {
       const msgObj = msg.toObject();
       msgObj.sender = msgObj.sender.toString();
       msgObj.receiver = msgObj.receiver.toString();
+=======
+    }).sort({ timestamp: 1 });
+
+    // Filter out messages that are deleted for the current user
+    const filteredMessages = messages.filter(msg => !msg.deletedFor.includes(myId));
+
+    // Normalize IDs to ensure frontend consistency
+    const normalizedMessages = filteredMessages.map(msg => {
+      const msgObj = msg.toObject();
+      // Ensure sender and receiver are string IDs (not ObjectId)
+      msgObj.sender = msgObj.sender.toString();
+      msgObj.receiver = msgObj.receiver.toString();
+      // Add 'id' field as alias for '_id' for frontend compatibility
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
       msgObj.id = msgObj._id.toString();
       return msgObj;
     });
@@ -210,6 +252,7 @@ export const getMessages = async (req, res) => {
   }
 };
 
+<<<<<<< HEAD
 // Add reaction to message
 export const addReaction = async (req, res) => {
   try {
@@ -296,6 +339,8 @@ export const markGroupMessagesAsSeen = async (req, res) => {
   }
 };
 
+=======
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
 // Edit a message
 export const editMessage = async (req, res) => {
   try {
@@ -339,6 +384,7 @@ export const deleteMessage = async (req, res) => {
     }
 
     if (deleteForEveryone) {
+<<<<<<< HEAD
       message.content = "[DELETED]";
       message.isDeleted = true;
       message.fileUrl = null;
@@ -348,6 +394,18 @@ export const deleteMessage = async (req, res) => {
       await message.save();
       res.json({ message: "Message deleted for everyone", data: message });
     } else {
+=======
+      // Mark as deleted for everyone (WhatsApp style)
+      message.content = "[DELETED]"; // Placeholder content
+      message.isDeleted = true;
+      message.fileUrl = null; // Remove file if any
+      message.fileType = null;
+      message.fileName = null;
+      await message.save();
+      res.json({ message: "Message deleted for everyone", data: message });
+    } else {
+      // Delete for me only
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
       if (!message.deletedFor.includes(userId)) {
         message.deletedFor.push(userId);
         await message.save();
@@ -363,7 +421,11 @@ export const deleteMessage = async (req, res) => {
 export const uploadFile = async (req, res) => {
   try {
     const sender = req.user.id;
+<<<<<<< HEAD
     const { receiver, groupId, replyTo, mentions } = req.body;
+=======
+    const { receiver, groupId } = req.body;
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
 
     if (!req.file) {
       return res.status(400).json({ message: "No file uploaded" });
@@ -377,6 +439,7 @@ export const uploadFile = async (req, res) => {
       }
     }
 
+<<<<<<< HEAD
     // Check group membership
     if (groupId) {
       const group = await Group.findById(groupId);
@@ -396,6 +459,10 @@ export const uploadFile = async (req, res) => {
 
     const fileUrl = `/uploads/${req.file.filename}`;
     const fileType = req.file.mimetype.split("/")[0];
+=======
+    const fileUrl = `/uploads/${req.file.filename}`;
+    const fileType = req.file.mimetype.split("/")[0]; // image, video, application, etc.
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
 
     const message = new Message({
       sender,
@@ -405,17 +472,26 @@ export const uploadFile = async (req, res) => {
       fileUrl,
       fileType,
       fileName: req.file.originalname,
+<<<<<<< HEAD
       replyTo: replyTo || null,
       mentions: mentions ? JSON.parse(mentions) : [],
+=======
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
       timestamp: new Date(),
     });
 
     await message.save();
 
+<<<<<<< HEAD
     await message.populate("sender", "name avatar");
 
     const msgObj = message.toObject();
     msgObj.sender = typeof msgObj.sender === 'object' ? msgObj.sender : { _id: msgObj.sender };
+=======
+    // Normalize response
+    const msgObj = message.toObject();
+    msgObj.sender = msgObj.sender.toString();
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
     if (msgObj.receiver) msgObj.receiver = msgObj.receiver.toString();
     msgObj.id = msgObj._id.toString();
 
@@ -425,10 +501,19 @@ export const uploadFile = async (req, res) => {
   }
 };
 
+<<<<<<< HEAD
 // Mark messages as read (direct)
 export const markMessagesAsRead = async (req, res) => {
   try {
     const { chatId } = req.params;
+=======
+
+
+// Mark messages as read
+export const markMessagesAsRead = async (req, res) => {
+  try {
+    const { chatId } = req.params; // ID of the user whose messages I am reading
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
     const myId = req.user.id;
 
     await Message.updateMany(
@@ -442,12 +527,22 @@ export const markMessagesAsRead = async (req, res) => {
   }
 };
 
+<<<<<<< HEAD
 // Clear chat
 export const clearChat = async (req, res) => {
   try {
     const { chatId } = req.params;
     const myId = req.user.id;
 
+=======
+// Clear chat - delete all messages with a specific user (for current user only)
+export const clearChat = async (req, res) => {
+  try {
+    const { chatId } = req.params; // ID of the user whose chat to clear
+    const myId = req.user.id;
+
+    // Find all messages between me and the other user
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
     const messages = await Message.find({
       $or: [
         { sender: myId, receiver: chatId },
@@ -455,6 +550,10 @@ export const clearChat = async (req, res) => {
       ]
     });
 
+<<<<<<< HEAD
+=======
+    // Add myId to deletedFor array for all messages
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
     for (const message of messages) {
       if (!message.deletedFor.includes(myId)) {
         message.deletedFor.push(myId);

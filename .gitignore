@@ -1,5 +1,12 @@
+<<<<<<< HEAD
 .env
 
 .env.example
 
 node_modules
+=======
+node_modules/
+.env
+dist/
+.DS_Store
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626

@@ -11,5 +11,10 @@ router.post("/resend-otp", resendOTP);
 router.post("/forgot-password", forgotPassword);
 router.post("/reset-password", resetPassword);
 
+<<<<<<< HEAD
+=======
+router.post("/reset-password", resetPassword);
+
+>>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
 export default router;
 
