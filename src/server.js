@@ -31,6 +31,10 @@ app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
 
 // Health Check
 app.get("/api/health", (req, res) => res.json({ status: "healthy" }));
+app.get("/", (req, res) => {
+  res.send("Backend is running 🚀");
+});
+
 
 // Create HTTP server
 const httpServer = createServer(app);
@@ -39,7 +43,7 @@ const httpServer = createServer(app);
 const io = new Server(httpServer, {
   cors: {
     // Allow all origins for development/local network access
-    origin: "*",
+    origin:   process.env.FRONTEND_URL,
     methods: ["GET", "POST"],
   },
 });

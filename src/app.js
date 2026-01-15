@@ -8,15 +8,19 @@ dotenv.config();
 const app = express();
 
 // ===== Middleware =====
-app.use(cors());
+app.use(cors({
+  origin: process.env.FRONTEND_URL,
+  credentials: true,
+}));
+
 app.use(express.json());
 
 // ===== MongoDB Connection =====
 const connectDB = async (retryCount = 0, maxRetries = 3) => {
   try {
     console.log(`🔄 Attempting to connect to MongoDB... (Attempt ${retryCount + 1}/${maxRetries + 1})`);
-
-    await mongoose.connect(process.env.MONGO_URI, {
+const mongoUri = process.env.MONGO_URI || "mongodb://localhost:27017/test";
+    await mongoose.connect(mongoUri, {
       serverSelectionTimeoutMS: 5000, // Timeout after 5s
       socketTimeoutMS: 45000,
       family: 4, // Use IPv4, bypass IPv6
@@ -63,7 +67,7 @@ const connectDB = async (retryCount = 0, maxRetries = 3) => {
 };
 
 // Connect to MongoDB (non-blocking)
-connectDB();
+await connectDB();
 
 // this file DOES NOT contain any routes
 // routes are added in server.js
