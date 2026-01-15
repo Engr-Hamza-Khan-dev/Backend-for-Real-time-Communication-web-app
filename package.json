@@ -14,10 +14,6 @@
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
-<<<<<<< HEAD
-=======
-    "gcp-metadata": "^5.3.0",
->>>>>>> cdc6ce7817388cd1c6e4f8048f965507f987b626
     "google-auth-library": "^10.5.0",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.19.3",
