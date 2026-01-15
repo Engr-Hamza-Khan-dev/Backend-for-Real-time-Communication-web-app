@@ -1,0 +1,17 @@
+import express from "express";
+import authMiddleware from "../middleware/authMiddleware.js";
+import { upload } from "../middleware/uploadMiddleware.js";
+import { sendMessage, getMessages, editMessage, deleteMessage, uploadFile, markMessagesAsRead, clearChat } from "../controllers/messageController.js";
+
+const router = express.Router();
+
+router.post("/send", authMiddleware, sendMessage);
+router.get("/:userId", authMiddleware, getMessages);
+router.put("/:id", authMiddleware, editMessage);
+router.delete("/:id", authMiddleware, deleteMessage);
+router.post("/upload", authMiddleware, upload.single("file"), uploadFile);
+router.put("/read/:chatId", authMiddleware, markMessagesAsRead);
+router.delete("/clear/:chatId", authMiddleware, clearChat);
+
+export default router;
+
